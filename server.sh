@@ -8,7 +8,7 @@ else
     sudo useradd -m -s /bin/bash sak
     echo "sak:1234" | sudo chpasswd
 fi
-
+clear
 echo "=== Step 2: Granting Passwordless Sudo ==="
 # Add user to sudo group
 sudo usermod -aG sudo sak
@@ -19,7 +19,7 @@ if ! sudo grep -q "^sak ALL=(ALL) NOPASSWD: ALL" /etc/sudoers; then
 else
     echo "[INFO] Entry already present in /etc/sudoers."
 fi
-
+clear
 echo "=== Step 3: SSH Configuration (Main File) ==="
 sudo sed -i 's/^#\?\(PermitRootLogin\).*/\1 prohibit-password/' /etc/ssh/sshd_config
 sudo sed -i 's/^#\?\(PubkeyAuthentication\).*/\1 yes/' /etc/ssh/sshd_config
@@ -37,9 +37,10 @@ else
     echo "PasswordAuthentication yes" | sudo tee "$CLOUD_CFG" > /dev/null
 fi
 echo "[OK] SSH override config updated."
-
+clear
 echo "=== Step 5: Restarting SSH ==="
 sudo systemctl restart ssh
 echo "[OK] SSH service restarted."
 
 echo -e "\n✅ DONE. ======================"
+clear
